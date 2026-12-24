@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Zombie Infection 3D</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="brand">ZOMBIE <span>INFECTION</span><small>3D MULTIPLAYER SURVIVAL</small></div>
+    <div class="panel">
+      <h1>Masuk ke kota yang terinfeksi</h1>
+      <p>Undang teman, tentukan siapa yang bertahan, dan jangan sampai tergigit.</p>
+      <label>Nama pemain</label><input id="playerName" maxlength="18" placeholder="Nama kamu">
+      <button id="createBtn" class="primary">BUAT ROOM BARU</button>
+      <div class="or">ATAU GABUNG ROOM</div>
+      <div class="joinrow"><input id="roomCode" maxlength="8" placeholder="KODE ROOM"><button id="joinBtn">GABUNG</button></div>
+      <div id="menuError" class="error"></div>
+      <div class="small">10–20 pemain disarankan · 5 menit per ronde · PC & HP</div>
+    </div>
+  </div>
+
+  <div id="lobby" class="screen hidden">
+    <div class="panel lobby-panel">
+      <div class="eyebrow">RUANG TUNGGU</div><h1>ROOM <span id="codeLabel">------</span></h1>
+      <p>Bagikan link ini kepada teman-temanmu.</p>
+      <div class="invite"><input id="inviteLink" readonly><button id="copyBtn">SALIN</button></div>
+      <div class="lobby-meta"><span id="playerCount">0 pemain</span><span>MAKS. 20</span></div>
+      <div id="playerList" class="player-list"></div>
+      <button id="startBtn" class="primary">MULAI RONDE</button>
+      <div id="lobbyNote" class="small">Hanya host yang dapat memulai permainan.</div>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div id="scene"></div>
+    <div class="hud top">
+      <div class="hudbox"><small>ROOM</small><b id="hudRoom">------</b></div>
+      <div class="hudbox timer"><small>WAKTU</small><b id="timer">05:00</b></div>
+      <div class="hudbox"><small>PEMAIN</small><b id="aliveCount">0</b></div>
+    </div>
+    <div class="role-tag" id="roleTag">MENUNGGU...</div>
+    <div class="crosshair">+</div>
+    <div class="hud bottom-left">
+      <div class="hudbox"><small>SKOR</small><b id="score">0</b></div>
+      <div class="hudbox" id="ammoBox"><small>AMUNISI</small><b id="ammo">12 / 48</b></div>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="controls-hint" id="controlsHint">WASD bergerak · Mouse lihat · Klik tembak · R reload · Shift lari</div>
+    <div class="mobile-controls">
+      <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+      <button id="fireBtn" class="touch-btn fire">TEMBAK</button>
+      <button id="biteBtn" class="touch-btn bite hidden">GIGIT</button>
+      <button id="jumpBtn" class="touch-btn jump">LOMPAT</button>
+    </div>
+    <div id="gameOver" class="overlay hidden"><div class="panel"><h1 id="resultTitle">RONDE SELESAI</h1><p id="resultText"></p><button id="backLobby" class="primary">KEMBALI KE LOBBY</button></div></div>
+    <div id="notice" class="notice"></div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
